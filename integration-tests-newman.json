@@ -1,0 +1,444 @@
+{
+	"info": {
+		"_postman_id": "1a47efb3-970c-42db-9a32-1d2211874761",
+		"name": "MSVAUD",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "29827877",
+		"_collection_link": "https://warped-space-550946.postman.co/workspace/My-Workspace~429e606a-6a90-4721-89e4-aa900c64c5bf/collection/29827877-1a47efb3-970c-42db-9a32-1d2211874761?action=share&source=collection_link&creator=29827877"
+	},
+	"item": [
+		{
+			"name": "Client",
+			"item": [
+				{
+					"name": "Consultation OK",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Basic dXNlcjpwYXNz"
+							}
+						],
+						"url": {
+							"raw": "{{api-host}}/v1/clients/1",
+							"host": [
+								"{{api-host}}"
+							],
+							"path": [
+								"v1",
+								"clients",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Consultation KO",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 404\", function () {\r",
+									"    pm.response.to.have.status(404);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{api-host}}/v1/clients/99",
+							"host": [
+								"{{api-host}}"
+							],
+							"path": [
+								"v1",
+								"clients",
+								"99"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "creation client",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 404\", function () {\r",
+									"    pm.response.to.have.status(404);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"id\": \"5\",\r\n    \"type\": \"person\",\r\n    \"name\": \"Jean Dupont\",\r\n    \"birthdate\": \"1980-01-03\",\r\n    \"companyIdentifier\": null,\r\n    \"phone\": \"0601020304\",\r\n    \"email\": \"jean.dupont@email.com\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{api-host}}/v1/clients",
+							"host": [
+								"{{api-host}}"
+							],
+							"path": [
+								"v1",
+								"clients"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "modification client",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 404\", function () {\r",
+									"    pm.response.to.have.status(404);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"id\": \"4\",\r\n    \"type\": \"person\",\r\n    \"name\": \"Jean Dupont lasalope\",\r\n    \"birthdate\": \"1980-01-14\",\r\n    \"companyIdentifier\": null,\r\n    \"phone\": \"0601020304\",\r\n    \"email\": \"jean.dupont@email.com\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{api-host}}/v1/clients/99",
+							"host": [
+								"{{api-host}}"
+							],
+							"path": [
+								"v1",
+								"clients",
+								"99"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Contract",
+			"item": [
+				{
+					"name": "creation contract",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 201\", function () {\r",
+									"    pm.response.to.have.status(201);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"id\": \"c2\",\r\n  \"startDate\": \"2024-06-01\",\r\n  \"endDate\": null,\r\n  \"costAmount\": 1200.50\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{api-host}}/v1/clients/5/contracts",
+							"host": [
+								"{{api-host}}"
+							],
+							"path": [
+								"v1",
+								"clients",
+								"5",
+								"contracts"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "modification contract",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"costAmount\": 1700.0\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{api-host}}/v1/contracts/c1",
+							"host": [
+								"{{api-host}}"
+							],
+							"path": [
+								"v1",
+								"contracts",
+								"c1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Consultation contracts client active",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Basic dXNlcjpwYXNz"
+							}
+						],
+						"url": {
+							"raw": "{{api-host}}/v1/clients/5/contracts",
+							"host": [
+								"{{api-host}}"
+							],
+							"path": [
+								"v1",
+								"clients",
+								"5",
+								"contracts"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Consultation contracts client active avec filtre updated date",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Basic dXNlcjpwYXNz"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{api-host}}/v1/clients/5/contracts?updatedAfter=2025-06-01",
+							"host": [
+								"{{api-host}}"
+							],
+							"path": [
+								"v1",
+								"clients",
+								"5",
+								"contracts"
+							],
+							"query": [
+								{
+									"key": "updatedAfter",
+									"value": "2025-06-01"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Consultation sum contracts client active",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Basic dXNlcjpwYXNz"
+							}
+						],
+						"url": {
+							"raw": "{{api-host}}/v1/clients/5/contracts/sum",
+							"host": [
+								"{{api-host}}"
+							],
+							"path": [
+								"v1",
+								"clients",
+								"5",
+								"contracts",
+								"sum"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"auth": {
+		"type": "basic",
+		"basic": [
+			{
+				"key": "password",
+				"value": "pass",
+				"type": "string"
+			},
+			{
+				"key": "username",
+				"value": "user",
+				"type": "string"
+			}
+		]
+	},
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	]
+}
